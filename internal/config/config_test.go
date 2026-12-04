@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -107,6 +108,33 @@ func TestLoadConfigLegacyDBPathEnv(t *testing.T) {
 
 	if cfg.DatabasePath != "/tmp/legacy.db" {
 		t.Errorf("expected /tmp/legacy.db, got %s", cfg.DatabasePath)
+	}
+}
+
+func TestLoadConfigFromUserConfigDir(t *testing.T) {
+	tmp := t.TempDir()
+	// XDG_CONFIG_HOME overrides $HOME/.config; os.UserConfigDir() respects it.
+	t.Setenv("XDG_CONFIG_HOME", tmp)
+	os.Unsetenv("KOSYNC_LOG_LEVEL")
+
+	cfgDir := filepath.Join(tmp, "kosync")
+	if err := os.MkdirAll(cfgDir, 0755); err != nil {
+		t.Fatalf("MkdirAll: %v", err)
+	}
+	if err := os.WriteFile(
+		filepath.Join(cfgDir, "config.yaml"),
+		[]byte("log_level: debug\n"),
+		0644,
+	); err != nil {
+		t.Fatalf("WriteFile: %v", err)
+	}
+
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if cfg.LogLevel != "debug" {
+		t.Errorf("want log_level=debug from config file in UserConfigDir, got %s", cfg.LogLevel)
 	}
 }
 

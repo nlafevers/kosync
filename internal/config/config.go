@@ -50,6 +50,11 @@ func Load() (*Config, error) {
 	viper.SetConfigType("yaml")
 	viper.AddConfigPath(".")
 	viper.AddConfigPath("./config")
+	if dir, err := os.UserConfigDir(); err == nil {
+		viper.AddConfigPath(filepath.Join(dir, "kosync"))
+	}
+	viper.AddConfigPath("/var/lib/kosync")
+	viper.AddConfigPath("/etc/kosync")
 
 	viper.SetDefault("port", 8081)
 	viper.SetDefault("database_path", "data/kosync.db")
