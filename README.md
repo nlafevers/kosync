@@ -202,22 +202,30 @@ sudo chown -R kosync:kosync kosync data
 ```
 
 ### 3. Run the server
-KOSYNC reads its settings from environment variables or a `config.yaml` file (see [Configuration Reference](#-configuration-reference) for every option). For native installs, environment variables are the most reliable approach — see the note below. The defaults are sensible for a first run:
+KOSYNC reads its settings from environment variables or a `config.yaml` file (see [Configuration Reference](#-configuration-reference) for every option). See the note below for where to put `config.yaml` on a native install. The defaults are sensible for a first run:
 ```bash
 sudo -u kosync ./kosync create-user admin
 sudo -u kosync ./kosync
 ```
 
 > [!NOTE]
-> Environment variables always take precedence over settings in `config.yaml`. In Docker, environment variables are the standard way to configure the container, but you can also mount a `config.yaml` to `/app/data/kosync.yaml` if you prefer.
+> Environment variables always take precedence over settings in `config.yaml`. In Docker, environment variables are the standard way to configure the container, but you can also mount a `config.yaml` to `/app/config.yaml` if you prefer.
 >
-> **For native (non-Docker) installs, prefer environment variables.** KOSYNC searches for `config.yaml` only in the working directory at startup (`.` and `./config`). When run under systemd the working directory is `/`, and when run as a CLI command it is wherever your shell happens to be — neither is a reliable place for a config file. Use environment variables in your systemd unit instead. A future release will add stable search paths such as `/etc/kosync/` and `/var/lib/kosync/` for native installs.
+> **Config file search order.** KOSYNC uses the first `config.yaml` it finds in these directories, checked in order:
+>
+> 1. `.` (the working directory)
+> 2. `./config`
+> 3. `$XDG_CONFIG_HOME/kosync/`, or `~/.config/kosync/` if `XDG_CONFIG_HOME` is unset
+> 4. `/var/lib/kosync/`
+> 5. `/etc/kosync/`
+>
+> For native (non-Docker) installs, put the file in `/etc/kosync/config.yaml` (or `/var/lib/kosync/config.yaml`). It is found no matter what the working directory is, which matters because the working directory is `/` under systemd and wherever your shell is for CLI commands. Environment variables still override any value in the file. These search paths were added in v1.1.0. Earlier releases search only `.` and `./config`, so use environment variables with those.
 
 ---
 
 ## ⚙️ Configuration Reference
 
-All settings can be provided as environment variables (prefixed with `KOSYNC_`) or in a `config.yaml` file placed in the working directory (or a `./config` subdirectory). For native installs, environment variables are recommended — see the configuration note above.
+All settings can be provided as environment variables (prefixed with `KOSYNC_`) or in a `config.yaml` file. See the configuration note above for where KOSYNC looks for that file. For native installs, `/etc/kosync/config.yaml` is the most reliable location.
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
