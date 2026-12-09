@@ -1,7 +1,7 @@
 # KOSYNC - Lightweight KOReader Sync Server
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Go Report Card](https://goreportcard.com/badge/github.com/nlafevers/kosync)](https://goreportcard.com/report/github.com/nlafevers/kosync)
+[![Go Reference](https://pkg.go.dev/badge/github.com/nlafevers/kosync.svg)](https://pkg.go.dev/github.com/nlafevers/kosync)
 
 KOSYNC is a server that facilitates synchronization of ebooks across your KOReader devices. It is a lightweight, simple, and secure alternative to the official KOReader sync server, designed for self-hosting on resource-constrained hardware.
 
